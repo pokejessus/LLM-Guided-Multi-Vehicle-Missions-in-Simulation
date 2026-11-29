@@ -1,0 +1,6 @@
+### Coordinated Formation Control & Obstacle Avoidance
+
+* **Environment & Layouts (`A` and `B`):** Multi-vessel harbor escort in MPE2 across two channel layouts—a narrow channel with a central island and crossing traffic (**Layout A**), and a wider winding channel with asymmetric obstacles and crossing traffic (**Layout B**), evaluated across multiple seeds.
+* **Mission:** Move forward the fleet toward the goal (`goal_x`), maintain structured escort geometry (such as `wedge` or `line_abreast`), split around the central island (`split_around_island` / `split`) along an upper or lower bypass lane, and reform afterward.
+* **High-Level Tactician (DSPy Layer):** Invoked at periodic intervals or island-zone boundaries using `gemini-3.8-flash` via DSPy (with disk caching on rounded spatial state, deterministic rule-based fallback, and error cooldowns) to output structured tactical directives (`formation`, `mode`, bypass side, active vessels, and a note (rationale)).
+* **Low-Level Reactive Layer (`movement_controller`):** Runs every simulation tick, computing `slot_pos = anchor_pos + offset`, combining formation pull, goal attraction, and vessel/landmark repulsion into a desired velocity vector, and quantizing it into discrete MPE2 actions (`0`–`4`).
